@@ -39,7 +39,7 @@ ByeByeRKN — VPN-клиент с открытым исходным кодом �
 <details>
 <summary>Как проверить файл</summary>
 
-До открытия DMG сравните результат с SHA-256 ниже. Контрольная сумма ZIP лежит отдельно на странице релиза.
+Сравните результат с SHA-256 скачанного файла. Для проверки ZIP замените в команде `.dmg` на `.zip`.
 
 ```sh
 cd ~/Downloads
@@ -47,10 +47,9 @@ shasum -a 256 ByeByeRKN-macOS-0.8.1-universal.dmg
 ```
 
 ```text
-e68927409d606fdda3eac000b01f23a02f2d7d36eaf6d418c918394c46ffa2c7
+DMG  e68927409d606fdda3eac000b01f23a02f2d7d36eaf6d418c918394c46ffa2c7
+ZIP  5f9aa0cb5183fe6f08e0135b4e0518f3a979ed93067f0e3187c015757e6c3fe7
 ```
-
-[DMG SHA-256](https://github.com/alexus282/ByeByeRKN-macOS/releases/download/v0.8.1/ByeByeRKN-macOS-0.8.1-universal.dmg.sha256) · [ZIP SHA-256](https://github.com/alexus282/ByeByeRKN-macOS/releases/download/v0.8.1/ByeByeRKN-macOS-0.8.1-universal.zip.sha256)
 
 </details>
 
@@ -105,6 +104,6 @@ python3 check_macos.py
 
 Код ByeByeRKN распространяется по лицензии Apache 2.0. Модифицированный Psiphon Tunnel Core поставляется отдельной программой по GPL-3.0-or-later.
 
-[Apache 2.0](LICENSE) · [Сторонние компоненты](THIRD_PARTY_NOTICES.md) · [Исходники приложения](https://github.com/alexus282/ByeByeRKN-macOS/releases/download/v0.8.1/ByeByeRKN-macOS-0.8.1-source.zip) · [Исходники Psiphon с изменениями](https://github.com/alexus282/ByeByeRKN-macOS/releases/download/v0.8.1/psiphon-tunnel-core-515c9365b86d-ByeByeRKN-0.8.1.zip)
+[Apache 2.0](LICENSE) · [Сторонние компоненты](THIRD_PARTY_NOTICES.md) · [Исходники приложения](https://github.com/alexus282/ByeByeRKN-macOS/archive/refs/tags/v0.8.1.zip) · [Исходники Psiphon с изменениями](https://raw.githubusercontent.com/alexus282/ByeByeRKN-macOS/third-party-sources/psiphon-tunnel-core-515c9365b86d-ByeByeRKN-0.8.1.zip)
 
 Независимый проект. Не связан с Cloudflare, Amnezia, Psiphon или Telegram.

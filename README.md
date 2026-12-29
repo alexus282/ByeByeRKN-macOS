@@ -39,7 +39,7 @@ ByeByeRKN is an open-source VPN client for Mac. Connect to Cloudflare WARP using
 <details>
 <summary>Verify the download</summary>
 
-Compare the result with the SHA-256 below before opening the DMG. For the ZIP, use the separate checksum on the release page.
+Compare the result with the SHA-256 for your download. For the ZIP, replace `.dmg` with `.zip` in the command.
 
 ```sh
 cd ~/Downloads
@@ -47,10 +47,9 @@ shasum -a 256 ByeByeRKN-macOS-0.8.1-universal.dmg
 ```
 
 ```text
-e68927409d606fdda3eac000b01f23a02f2d7d36eaf6d418c918394c46ffa2c7
+DMG  e68927409d606fdda3eac000b01f23a02f2d7d36eaf6d418c918394c46ffa2c7
+ZIP  5f9aa0cb5183fe6f08e0135b4e0518f3a979ed93067f0e3187c015757e6c3fe7
 ```
-
-[DMG SHA-256](https://github.com/alexus282/ByeByeRKN-macOS/releases/download/v0.8.1/ByeByeRKN-macOS-0.8.1-universal.dmg.sha256) · [ZIP SHA-256](https://github.com/alexus282/ByeByeRKN-macOS/releases/download/v0.8.1/ByeByeRKN-macOS-0.8.1-universal.zip.sha256)
 
 </details>
 
@@ -105,6 +104,6 @@ python3 check_macos.py
 
 ByeByeRKN is licensed under Apache 2.0. The bundled modified Psiphon Tunnel Core is a separate GPL-3.0-or-later program.
 
-[Apache 2.0](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Application source](https://github.com/alexus282/ByeByeRKN-macOS/releases/download/v0.8.1/ByeByeRKN-macOS-0.8.1-source.zip) · [Modified Psiphon source](https://github.com/alexus282/ByeByeRKN-macOS/releases/download/v0.8.1/psiphon-tunnel-core-515c9365b86d-ByeByeRKN-0.8.1.zip)
+[Apache 2.0](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Application source](https://github.com/alexus282/ByeByeRKN-macOS/archive/refs/tags/v0.8.1.zip) · [Modified Psiphon source](https://raw.githubusercontent.com/alexus282/ByeByeRKN-macOS/third-party-sources/psiphon-tunnel-core-515c9365b86d-ByeByeRKN-0.8.1.zip)
 
 Independent project. No affiliation with Cloudflare, Amnezia, Psiphon or Telegram.
