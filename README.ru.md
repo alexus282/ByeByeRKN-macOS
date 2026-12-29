@@ -1,19 +1,3 @@
-> [!WARNING]
-> **0.8.1 · Первая тестовая версия**
-> У приложения нет подписи Apple Developer ID и нотариального заверения Apple. Сборка подписана локально (ad hoc). Продолжайте, только если доверяете источнику и сверили контрольную сумму.
->
-> 1. Откройте DMG, перетащите **ByeByeRKN** в **«Программы»**, извлеките диск и запустите приложение из этой папки.
-> 2. Если macOS не может проверить разработчика, закройте предупреждение. В **«Системных настройках» → «Конфиденциальность и безопасность»** найдите ByeByeRKN и нажмите **«Всё равно открыть»** или **«Подтвердить вход»**, затем **«Открыть»**. При сообщении о повреждении файла или вредоносном ПО остановитесь.
-> 3. При первом запуске **введите пароль администратора Mac в системном окне macOS** для установки помощника VPN. Приложение не получает пароль. Если macOS попросит, разрешите фоновую работу в «Объектах входа».
-
-<p align="center">
-  <a href="https://cdsassets.apple.com/live/7WUAS350/images/macos/sequoia/locale/ru-ru/macos-sequoia-app-not-opened-could-not-verify-free-from-malware.png"><img src="https://cdsassets.apple.com/live/7WUAS350/images/macos/sequoia/locale/ru-ru/macos-sequoia-app-not-opened-could-not-verify-free-from-malware.png" width="19%" alt="Предупреждение macOS о непроверенном приложении"></a>
-  <a href="https://cdsassets.apple.com/live/7WUAS350/images/macos/sequoia/locale/ru-ru/macos-sequoia-system-settings-privacy-and-security-open-app-anyway.png"><img src="https://cdsassets.apple.com/live/7WUAS350/images/macos/sequoia/locale/ru-ru/macos-sequoia-system-settings-privacy-and-security-open-app-anyway.png" width="42%" alt="Кнопка открытия приложения в разделе конфиденциальности и безопасности macOS"></a>
-  <a href="docs/art/helper-ru.png"><img src="docs/art/helper-ru.png" width="25%" alt="Установленный системный помощник в настройках ByeByeRKN"></a>
-  <br>
-  <a href="https://support.apple.com/ru-ru/102445">Примеры окон Apple</a> · <a href="docs/art/helper-ru.png">Настройки помощника</a>
-</p>
-
 <p align="center">
   <img src="docs/art/readme.webp" width="175" alt="ByeByeRKN">
 </p>
@@ -28,6 +12,22 @@
   <a href="https://github.com/alexus282/ByeByeRKN-macOS/releases/tag/v0.8.1"><img src="https://img.shields.io/github/v/release/alexus282/ByeByeRKN-macOS?include_prereleases&amp;color=blue" alt="0.8.1 · pre-release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-orange" alt="Apache 2.0"></a>
   <a href="https://github.com/alexus282/ByeByeRKN-macOS"><img src="https://img.shields.io/github/languages/code-size/alexus282/ByeByeRKN-macOS?color=blue" alt="Code size"></a>
+</p>
+
+> [!WARNING]
+> **0.8.1 · Первая тестовая версия**
+> У приложения нет подписи Apple Developer ID и нотариального заверения Apple. Сборка подписана локально (ad hoc). Продолжайте, только если доверяете источнику и сверили контрольную сумму.
+>
+> 1. Откройте DMG, перетащите **ByeByeRKN** в **«Программы»**, извлеките диск и запустите приложение из этой папки.
+> 2. Если macOS не может проверить разработчика, закройте предупреждение. В **«Системных настройках» → «Конфиденциальность и безопасность»** найдите ByeByeRKN и нажмите **«Всё равно открыть»** или **«Подтвердить вход»**, затем **«Открыть»**. При сообщении о повреждении файла или вредоносном ПО остановитесь.
+> 3. При первом запуске **введите пароль администратора Mac в системном окне macOS** для установки помощника VPN. Приложение не получает пароль. Если macOS попросит, разрешите фоновую работу в «Объектах входа».
+
+<p align="center">
+  <a href="https://cdsassets.apple.com/live/7WUAS350/images/macos/sequoia/locale/ru-ru/macos-sequoia-app-not-opened-could-not-verify-free-from-malware.png"><img src="https://cdsassets.apple.com/live/7WUAS350/images/macos/sequoia/locale/ru-ru/macos-sequoia-app-not-opened-could-not-verify-free-from-malware.png" width="19%" alt="Предупреждение macOS о непроверенном приложении"></a>
+  <a href="https://cdsassets.apple.com/live/7WUAS350/images/macos/sequoia/locale/ru-ru/macos-sequoia-system-settings-privacy-and-security-open-app-anyway.png"><img src="https://cdsassets.apple.com/live/7WUAS350/images/macos/sequoia/locale/ru-ru/macos-sequoia-system-settings-privacy-and-security-open-app-anyway.png" width="42%" alt="Кнопка открытия приложения в разделе конфиденциальности и безопасности macOS"></a>
+  <a href="docs/art/helper-ru.png"><img src="docs/art/helper-ru.png" width="25%" alt="Установленный системный помощник в настройках ByeByeRKN"></a>
+  <br>
+  <a href="https://support.apple.com/ru-ru/102445">Примеры окон Apple</a> · <a href="docs/art/helper-ru.png">Настройки помощника</a>
 </p>
 
 ByeByeRKN — VPN-клиент с открытым исходным кодом для Mac. Подключайтесь к Cloudflare WARP через AmneziaWG или запускайте Psiphon поверх WARP, чтобы выбрать страну выхода. Управлять подключением можно из строки меню macOS.

@@ -1,19 +1,3 @@
-> [!WARNING]
-> **0.8.1 · First test release**
-> No Apple Developer ID signature or notarization. This build is signed locally (ad hoc). Only proceed if you trust the source and have verified the download.
->
-> 1. Open the DMG, drag **ByeByeRKN** into **Applications**, eject the disk and launch the app from Applications.
-> 2. If macOS cannot verify the developer, dismiss the alert. In **System Settings → Privacy & Security**, find ByeByeRKN, click **Open Anyway**, then **Open**. Stop if macOS reports damage or malware.
-> 3. At first launch, **enter your Mac administrator password in the macOS prompt** to install the VPN helper. The app never receives the password. If prompted, allow background activity under **Login Items**.
-
-<p align="center">
-  <a href="https://cdsassets.apple.com/live/7WUAS350/images/macos/sequoia/macos-sequoia-app-not-opened-could-not-verify-free-from-malware.png"><img src="https://cdsassets.apple.com/live/7WUAS350/images/macos/sequoia/macos-sequoia-app-not-opened-could-not-verify-free-from-malware.png" width="19%" alt="Unverified app alert in macOS"></a>
-  <a href="https://cdsassets.apple.com/live/7WUAS350/images/macos/sequoia/macos-sequoia-system-settings-privacy-and-security-open-app-anyway.png"><img src="https://cdsassets.apple.com/live/7WUAS350/images/macos/sequoia/macos-sequoia-system-settings-privacy-and-security-open-app-anyway.png" width="42%" alt="Open Anyway in macOS Privacy & Security"></a>
-  <a href="docs/art/helper-en.png"><img src="docs/art/helper-en.png" width="25%" alt="ByeByeRKN app settings showing the installed system helper"></a>
-  <br>
-  <a href="https://support.apple.com/en-us/102445">Apple’s example alerts</a> · <a href="docs/art/helper-en.png">Helper settings</a>
-</p>
-
 <p align="center">
   <img src="docs/art/readme.webp" width="175" alt="ByeByeRKN">
 </p>
@@ -28,6 +12,22 @@
   <a href="https://github.com/alexus282/ByeByeRKN-macOS/releases/tag/v0.8.1"><img src="https://img.shields.io/github/v/release/alexus282/ByeByeRKN-macOS?include_prereleases&amp;color=blue" alt="0.8.1 · pre-release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-orange" alt="Apache 2.0"></a>
   <a href="https://github.com/alexus282/ByeByeRKN-macOS"><img src="https://img.shields.io/github/languages/code-size/alexus282/ByeByeRKN-macOS?color=blue" alt="Code size"></a>
+</p>
+
+> [!WARNING]
+> **0.8.1 · First test release**
+> No Apple Developer ID signature or notarization. This build is signed locally (ad hoc). Only proceed if you trust the source and have verified the download.
+>
+> 1. Open the DMG, drag **ByeByeRKN** into **Applications**, eject the disk and launch the app from Applications.
+> 2. If macOS cannot verify the developer, dismiss the alert. In **System Settings → Privacy & Security**, find ByeByeRKN, click **Open Anyway**, then **Open**. Stop if macOS reports damage or malware.
+> 3. At first launch, **enter your Mac administrator password in the macOS prompt** to install the VPN helper. The app never receives the password. If prompted, allow background activity under **Login Items**.
+
+<p align="center">
+  <a href="https://cdsassets.apple.com/live/7WUAS350/images/macos/sequoia/macos-sequoia-app-not-opened-could-not-verify-free-from-malware.png"><img src="https://cdsassets.apple.com/live/7WUAS350/images/macos/sequoia/macos-sequoia-app-not-opened-could-not-verify-free-from-malware.png" width="19%" alt="Unverified app alert in macOS"></a>
+  <a href="https://cdsassets.apple.com/live/7WUAS350/images/macos/sequoia/macos-sequoia-system-settings-privacy-and-security-open-app-anyway.png"><img src="https://cdsassets.apple.com/live/7WUAS350/images/macos/sequoia/macos-sequoia-system-settings-privacy-and-security-open-app-anyway.png" width="42%" alt="Open Anyway in macOS Privacy & Security"></a>
+  <a href="docs/art/helper-en.png"><img src="docs/art/helper-en.png" width="25%" alt="ByeByeRKN app settings showing the installed system helper"></a>
+  <br>
+  <a href="https://support.apple.com/en-us/102445">Apple’s example alerts</a> · <a href="docs/art/helper-en.png">Helper settings</a>
 </p>
 
 ByeByeRKN is an open-source VPN client for Mac. Connect to Cloudflare WARP using AmneziaWG, or run Psiphon through WARP to choose an exit country. Control the connection from the macOS menu bar.

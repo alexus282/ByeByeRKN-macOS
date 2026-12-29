@@ -1,19 +1,3 @@
-> [!WARNING]
-> **‏نسخهٔ ۰٫۸٫۱ · اولین نسخهٔ آزمایشی**
-> ‏این برنامه امضای Developer ID و تأییدیهٔ اپل را ندارد و فقط به‌صورت محلی (ad hoc) امضا شده است. تنها در صورتی ادامه دهید که به منبع اعتماد دارید و صحت فایل را بررسی کرده‌اید.
->
-> 1. ‏فایل DMG را باز کنید، **ByeByeRKN** را به پوشهٔ **Applications** بکشید، دیسک را جدا کنید و برنامه را از همین پوشه اجرا کنید.
-> 2. ‏اگر macOS نتوانست هویت توسعه‌دهنده را تأیید کند، هشدار را ببندید. در **System Settings → Privacy & Security** نام ByeByeRKN را پیدا کنید و **Open Anyway** و سپس **Open** را بزنید. اگر پیام خرابی فایل یا بدافزار دیدید، ادامه ندهید.
-> 3. ‏در اولین اجرا برای نصب دستیار VPN، **رمز عبور مدیر مک را در پنجرهٔ خود macOS وارد کنید**. برنامه به رمز عبور دسترسی ندارد. در صورت درخواست، در بخش Login Items اجازهٔ اجرا در پس‌زمینه را بدهید.
-
-<p align="center">
-  <a href="https://cdsassets.apple.com/live/7WUAS350/images/macos/sequoia/macos-sequoia-app-not-opened-could-not-verify-free-from-malware.png"><img src="https://cdsassets.apple.com/live/7WUAS350/images/macos/sequoia/macos-sequoia-app-not-opened-could-not-verify-free-from-malware.png" width="19%" alt="هشدار macOS دربارهٔ برنامهٔ تأییدنشده"></a>
-  <a href="https://cdsassets.apple.com/live/7WUAS350/images/macos/sequoia/macos-sequoia-system-settings-privacy-and-security-open-app-anyway.png"><img src="https://cdsassets.apple.com/live/7WUAS350/images/macos/sequoia/macos-sequoia-system-settings-privacy-and-security-open-app-anyway.png" width="42%" alt="دکمهٔ Open Anyway در تنظیمات امنیتی macOS"></a>
-  <a href="docs/art/helper-fa.png"><img src="docs/art/helper-fa.png" width="25%" alt="دستیار سیستم نصب‌شده در تنظیمات ByeByeRKN"></a>
-  <br>
-  <a href="https://support.apple.com/en-us/102445">نمونهٔ پنجره‌های اپل</a> · <a href="docs/art/helper-fa.png">تنظیمات دستیار</a>
-</p>
-
 <p align="center">
   <img src="docs/art/readme.webp" width="175" alt="ByeByeRKN">
 </p>
@@ -28,6 +12,22 @@
   <a href="https://github.com/alexus282/ByeByeRKN-macOS/releases/tag/v0.8.1"><img src="https://img.shields.io/github/v/release/alexus282/ByeByeRKN-macOS?include_prereleases&amp;color=blue" alt="0.8.1 · pre-release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-orange" alt="Apache 2.0"></a>
   <a href="https://github.com/alexus282/ByeByeRKN-macOS"><img src="https://img.shields.io/github/languages/code-size/alexus282/ByeByeRKN-macOS?color=blue" alt="Code size"></a>
+</p>
+
+> [!WARNING]
+> **‏نسخهٔ ۰٫۸٫۱ · اولین نسخهٔ آزمایشی**
+> ‏این برنامه امضای Developer ID و تأییدیهٔ اپل را ندارد و فقط به‌صورت محلی (ad hoc) امضا شده است. تنها در صورتی ادامه دهید که به منبع اعتماد دارید و صحت فایل را بررسی کرده‌اید.
+>
+> 1. ‏فایل DMG را باز کنید، **ByeByeRKN** را به پوشهٔ **Applications** بکشید، دیسک را جدا کنید و برنامه را از همین پوشه اجرا کنید.
+> 2. ‏اگر macOS نتوانست هویت توسعه‌دهنده را تأیید کند، هشدار را ببندید. در **System Settings → Privacy & Security** نام ByeByeRKN را پیدا کنید و **Open Anyway** و سپس **Open** را بزنید. اگر پیام خرابی فایل یا بدافزار دیدید، ادامه ندهید.
+> 3. ‏در اولین اجرا برای نصب دستیار VPN، **رمز عبور مدیر مک را در پنجرهٔ خود macOS وارد کنید**. برنامه به رمز عبور دسترسی ندارد. در صورت درخواست، در بخش Login Items اجازهٔ اجرا در پس‌زمینه را بدهید.
+
+<p align="center">
+  <a href="https://cdsassets.apple.com/live/7WUAS350/images/macos/sequoia/macos-sequoia-app-not-opened-could-not-verify-free-from-malware.png"><img src="https://cdsassets.apple.com/live/7WUAS350/images/macos/sequoia/macos-sequoia-app-not-opened-could-not-verify-free-from-malware.png" width="19%" alt="هشدار macOS دربارهٔ برنامهٔ تأییدنشده"></a>
+  <a href="https://cdsassets.apple.com/live/7WUAS350/images/macos/sequoia/macos-sequoia-system-settings-privacy-and-security-open-app-anyway.png"><img src="https://cdsassets.apple.com/live/7WUAS350/images/macos/sequoia/macos-sequoia-system-settings-privacy-and-security-open-app-anyway.png" width="42%" alt="دکمهٔ Open Anyway در تنظیمات امنیتی macOS"></a>
+  <a href="docs/art/helper-fa.png"><img src="docs/art/helper-fa.png" width="25%" alt="دستیار سیستم نصب‌شده در تنظیمات ByeByeRKN"></a>
+  <br>
+  <a href="https://support.apple.com/en-us/102445">نمونهٔ پنجره‌های اپل</a> · <a href="docs/art/helper-fa.png">تنظیمات دستیار</a>
 </p>
 
 ‏برنامهٔ ByeByeRKN یک کلاینت متن‌باز VPN برای مک است. با AmneziaWG به Cloudflare WARP وصل شوید یا برای انتخاب کشور خروجی، سایفون (Psiphon) را از طریق WARP اجرا کنید. اتصال را از نوار منوی macOS مدیریت کنید.
