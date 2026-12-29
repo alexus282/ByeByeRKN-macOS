@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alexus282.github.io/ByeByeRKN-macOS/sitemap.xml

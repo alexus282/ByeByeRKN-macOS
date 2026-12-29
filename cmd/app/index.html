@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'"
+    />
+    <title>ByeByeRKN</title>
+    <style>
+      {{css}}
+    </style>
+  </head>
+  <body data-state="idle" data-provider="psiphon">
+    <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="laptop" viewBox="0 0 24 24">
+        <rect x="4" y="4.5" width="16" height="12.5" rx="1.5" />
+        <path d="M2 19.5h20" />
+      </symbol>
+      <symbol id="cloud" viewBox="0 0 26 26">
+        <path
+          d="M4.5 20C-1.3 20-1.5 11.6 4.8 11.2C6.6 3.2 17.3 3.2 19.3 11.1L17.5 15.8 9 16.9 16.9 17.4 16 20Z"
+          fill="#ff8929"
+          stroke="none"
+        />
+        <path d="M18 20 21 11.4C27.5 11.4 27.1 20 22 20Z" fill="#ffbc54" stroke="none" />
+      </symbol>
+      <symbol id="psi" viewBox="0 0 26 26">
+        <circle cx="13" cy="13" r="12" fill="#e84248" stroke="none" />
+        <path
+          d="M10 20.5V6.7h4.1c6.4 0 6.4 8.6 0 8.6H10"
+          fill="none"
+          stroke="#fff"
+          stroke-width="3.1"
+          stroke-linecap="butt"
+        />
+      </symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h17m-5-5 5 5-5 5" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M6 6 18 18M6 18 18 6" /></symbol>
+      <symbol id="clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol id="net" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5" />
+        <ellipse cx="12" cy="12" rx="4" ry="9.5" />
+        <path d="M3 12h18" />
+      </symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-6-6 6 6 6-6" /></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" /></symbol>
+    </svg>
+    <aside>
+      <header class="brand">
+        <img src="data:image/png;base64,{{icon}}" alt="" width="30" height="30" draggable="false" />
+        <b>ByeByeRKN</b>
+      </header>
+      <section class="switch-area">
+        <button id="power" aria-describedby="state protection status">
+          <i aria-hidden="true"></i>
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 5v17M13.5 11.5a17.5 17.5 0 1 0 21 0" />
+          </svg>
+          <span id="action">Подключить</span>
+        </button>
+        <div class="connection-state" role="status" aria-atomic="true">
+          <h1 id="state">Не подключено</h1>
+          <div class="protection-row">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 2.5c2.6 1.8 5.2 2.8 8 3.4v5c0 5.2-3.1 8.7-8 10.6-4.9-1.9-8-5.4-8-10.6v-5c2.8-.6 5.4-1.6 8-3.4Z"
+              />
+              <path class="secure-mark" d="m8.6 11.8 2.4 2.4 4.7-5" />
+              <path class="insecure-mark" d="M12 7.7v4.6M12 15v.1" />
+            </svg>
+            <span id="protection">Ваше подключение не защищено</span>
+          </div>
+          <div id="status">Psiphon через WARP</div>
+        </div>
+      </section>
+      <div class="options">
+        <div class="label">Режим подключения</div>
+        <nav aria-label="Режим подключения">
+          <button id="warp" aria-pressed="false">
+            <svg><use href="#cloud" /></svg>WARP
+          </button>
+          <button id="psiphon" aria-pressed="true">
+            <svg><use href="#psi" /></svg>Psiphon
+          </button>
+        </nav>
+        <div class="label" id="countryLabel">Страна выхода</div>
+        <button id="country" aria-haspopup="dialog" aria-labelledby="countryLabel place">
+          <span id="flag"></span><span id="place">Германия</span>
+          <svg class="arrows" viewBox="0 0 24 24">
+            <path d="m7.5 9 4.5-4.5L16.5 9m-9 6 4.5 4.5 4.5-4.5" />
+          </svg>
+        </button>
+      </div>
+      <footer>
+        <button id="showLog">
+          <svg viewBox="0 0 24 24"><path d="M3.3 11a9 9 0 1 1 2.4 7.3M3.3 5.5V11h5.5M12 7v5l3.5 2" /></svg
+          >Журнал
+        </button>
+        <button id="showPrefs">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M9.6 3.6 10.1 2h3.8l.5 1.6 2 1.1 1.8-.4 2.2 2.2-.5 1.8 1.1 2 1 .4v3l-1.5.6-1 1.9.4 1.8-2.2 2.1-1.8-.4-1.9 1-.5 1.3h-3l-.6-1.5-2-1-1.6.4-2.2-2.2.4-1.8-1-1.9-1.5-.6v-3l1.5-.6 1.1-2-.5-1.7L6.3 4l1.7.5z"
+            />
+            <circle cx="12" cy="12" r="3.6" /></svg
+          >Настройки
+        </button>
+      </footer>
+    </aside>
+    <main>
+      <div class="maphead">
+        <div id="path" aria-label="Маршрут">
+          <span
+            ><svg><use href="#laptop" /></svg>Mac</span
+          ><svg><use href="#next" /></svg>
+          <span id="hop"
+            ><svg><use href="#cloud" /></svg>WARP</span
+          >
+          <span id="lastHop"
+            ><svg class="arrow"><use href="#next" /></svg><svg><use href="#psi" /></svg>Psiphon</span
+          >
+        </div>
+        <span id="timer" title="Время подключения"
+          ><svg><use href="#clock" /></svg><span id="duration">00:00:00</span></span
+        >
+      </div>
+      <section id="map" aria-label="Интерактивная карта маршрута. Перетаскивайте, чтобы вращать глобус.">
+        <canvas id="sky" aria-hidden="true"></canvas>
+        <canvas id="earth" aria-hidden="true"></canvas>
+        <canvas id="flight" aria-hidden="true"></canvas>
+        <div class="origin" hidden><span id="originFlag"></span><span id="originText"></span></div>
+        <button id="tag" aria-label="Вернуть страну в центр карты" title="Вернуть страну в центр карты">
+          <span id="tagFlag"></span><span id="tagLabel"></span><span id="publicIP" hidden></span>
+        </button>
+        <button id="dc" aria-haspopup="dialog" title="Сведения о подключении" hidden>
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="7" rx="2" />
+            <path d="M7 6.5h1M7 17.5h1" />
+            <rect x="3" y="14" width="18" height="7" rx="2" />
+          </svg>
+          <span>Дата-центр WARP<strong id="dcName"></strong></span>
+          <svg class="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg>
+        </button>
+        <div class="tools">
+          <button id="focusMap" title="Показать маршрут" aria-label="Показать маршрут">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="7.5" />
+              <circle cx="12" cy="12" r="2" />
+              <path d="M2 12h3m14 0h3M12 2v3m0 14v3" />
+            </svg>
+          </button>
+          <div>
+            <button id="zoomIn" title="Приблизить" aria-label="Приблизить">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></svg>
+            </button>
+            <button id="zoomOut" title="Отдалить" aria-label="Отдалить">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="stats" aria-label="Статистика VPN">
+        <div class="download">
+          <div>
+            <svg><use href="#down" /></svg>Загрузка
+          </div>
+          <strong id="rateDown">0 <small>КБ/с</small></strong>
+          <canvas id="downChart" aria-hidden="true"></canvas>
+          <span id="rx">Получено 0 Б</span>
+        </div>
+        <div class="upload">
+          <div>
+            <svg class="rotate"><use href="#down" /></svg>Отдача
+          </div>
+          <strong id="rateUp">0 <small>КБ/с</small></strong>
+          <canvas id="upChart" aria-hidden="true"></canvas>
+          <span id="tx">Отправлено 0 Б</span>
+        </div>
+        <div id="latency">
+          <div>
+            <svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5" /></svg><b id="pingTitle">Общий пинг</b>
+          </div>
+          <strong id="ping">— <small>мс</small></strong>
+          <span id="transport">WARP → Psiphon</span>
+        </div>
+      </section>
+    </main>
+    <dialog id="locations" aria-labelledby="locationTitle">
+      <h2 id="locationTitle">
+        Страна выхода<button class="close" aria-label="Закрыть">
+          <svg><use href="#close" /></svg>
+        </button>
+      </h2>
+      <div id="countries"></div>
+    </dialog>
+    <dialog id="journal" aria-labelledby="journalTitle">
+      <h2 id="journalTitle">
+        Журнал подключения<button class="close" aria-label="Закрыть">
+          <svg><use href="#close" /></svg>
+        </button>
+      </h2>
+      <div id="log">Подключений пока нет</div>
+      <div class="prefFooter">
+        <small>До выхода из приложения</small>
+        <button id="clearLog">Очистить</button><button id="copyLog" aria-live="polite">Скопировать журнал</button>
+      </div>
+    </dialog>
+    <dialog id="preferences" aria-labelledby="settingsTitle">
+      <h2 id="settingsTitle">
+        <span>Настройки</span>
+        <span class="langPicker">
+          <svg aria-hidden="true"><use href="#net" /></svg>
+          <select id="language" data-key="Language" aria-label="Язык" title="Язык">
+            <option lang="ru" value="ru">Русский</option>
+            <option lang="fa" value="fa">فارسی</option>
+            <option lang="en" value="en">English</option>
+          </select>
+        </span>
+        <button class="close" aria-label="Закрыть">
+          <svg><use href="#close" /></svg>
+        </button>
+      </h2>
+      <div class="tabs" role="group" aria-label="Раздел настроек">
+        <button data-panel="connection" aria-pressed="true">Подключение</button>
+        <button data-panel="telegram" aria-pressed="false">Telegram</button>
+        <button data-panel="appearance" aria-pressed="false">Карта и IP</button>
+        <button data-panel="behavior" aria-pressed="false">Приложение</button>
+      </div>
+      <section id="connection">
+        <label
+          >Профиль AmneziaWG<select data-key="Mask">
+            <option value="">Автоматически</option>
+            <option>QUIC</option>
+            <option>STUN</option>
+            <option value="LIGHT">Лёгкий</option>
+            <option>DNS</option>
+            <option>SIP</option>
+            <option value="HEAVY">Усиленный</option>
+            <option value="NONE">Без маскировки</option>
+          </select></label
+        >
+        <label
+          >DNS для режима WARP<select data-key="DNS">
+            <option value="">Cloudflare</option>
+            <option value="GOOGLE">Google</option>
+            <option value="QUAD9">Quad9</option>
+            <option value="ADGUARD">AdGuard</option>
+          </select></label
+        >
+        <label
+          >Проверять соединение<select data-key="CheckInterval" data-number>
+            <option value="15">Раз в 15 секунд</option>
+            <option value="0">Раз в 30 секунд</option>
+            <option value="60">Раз в минуту</option>
+          </select></label
+        >
+        <label
+          >Использовать последний сервер<input
+            type="checkbox"
+            role="switch"
+            data-invert
+            data-key="FreshServer"
+        /></label>
+        <label
+          >Переподключаться при обрыве<input type="checkbox" role="switch" data-invert data-key="NoReconnect"
+        /></label>
+        <div class="server-reset">
+          <div>
+            <strong>Сервер WARP</strong
+            ><small id="serverNote" role="status">Новый поиск при следующем подключении</small>
+          </div>
+          <button id="resetServer" class="inlineAction">Сбросить сервер</button>
+          <button id="resetReconnect" class="inlineAction" hidden>Переподключить</button>
+        </div>
+        <p>Изменения вступят в силу при новом подключении. Psiphon управляет DNS самостоятельно.</p>
+      </section>
+      <section id="telegram" hidden>
+        <label
+          >Прокси для Telegram<input type="checkbox" role="switch" id="tgEnabled" data-key="TelegramProxy"
+        /></label>
+        <div class="tgStatus">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="15" fill="currentColor" stroke="none" />
+            <path
+              fill="#071b20"
+              stroke="none"
+              d="M7.6 15.3 23 9.2c1.3-.5 1.7.1 1.4 1.7l-2.7 12.2c-.2 1.1-.9 1.4-1.9.7L13.6 19c-.7-.5-.6-.9 0-1.5l6.3-5.3c.4-.4.1-.6-.3-.3l-8.3 5.3c-.6.4-1.1.5-1.8.2l-2-.7c-1.3-.4-1.2-.9.1-1.4Z"
+            />
+          </svg>
+          <div><strong id="tgState" role="status"></strong><small id="tgContext"></small></div>
+        </div>
+        <button class="inlineAction" id="tgReconnect" hidden>Переподключить WARP</button>
+        <p>
+          При подключении к WARP приложение подберёт MTProxy для поддерживаемых соединений Telegram. Если
+          прокси нет, трафик продолжит идти через WARP.
+        </p>
+        <p>
+          Список сторонних прокси загружается из SoliSpirit/mtproto на GitHub. Владельцам прокси видны IP
+          выхода WARP и время соединения.
+        </p>
+      </section>
+      <section id="appearance" hidden>
+        <label
+          >Начальная точка<select data-key="Position">
+            <option value="">По IP</option>
+            <option value="country">Только страна</option>
+            <option value="off">Не определять</option>
+          </select></label
+        >
+        <label
+          >Показывать IP выхода<input type="checkbox" role="switch" data-key="HideIP" data-invert
+        /></label>
+        <label>Анимация карты<input type="checkbox" role="switch" data-key="Motion" id="motion" /></label>
+        <label
+          >Орбиты вокруг глобуса<input type="checkbox" role="switch" data-invert data-key="HideOrbits"
+        /></label>
+        <label
+          >Единицы скорости<select data-key="Megabits" data-bool>
+            <option value="false">Байты в секунду</option>
+            <option value="true">Мбит/с</option>
+          </select></label
+        >
+        <p id="geoExplanation"></p>
+      </section>
+      <section id="behavior" hidden>
+        <label>Подключаться при запуске<input type="checkbox" role="switch" data-key="AutoConnect" /></label>
+        <label
+          >Скорость загрузки в строке меню<input
+            type="checkbox"
+            role="switch"
+            data-key="ShowSpeed"
+            id="speed"
+        /></label>
+        <label
+          >При закрытии окна<select data-key="QuitOnClose" data-bool>
+            <option value="false">Скрыть в меню</option>
+            <option value="true">Отключить и выйти</option>
+          </select></label
+        >
+        <p id="closeExplanation"></p>
+        <div class="helperBox">
+          <div class="helperTop">
+            <strong id="helperTitle">Системный помощник</strong>
+            <button class="inlineAction" id="helperInstall">Установить</button>
+            <button class="inlineAction" id="helperApprove" hidden>Настройки macOS</button>
+            <button class="inlineAction" id="helperRemove" hidden>Удалить</button>
+          </div>
+          <small role="status" id="helperNote"></small>
+        </div>
+      </section>
+      <div class="prefFooter">
+        <small>ByeByeRKN · macOS 0.8.1</small><button id="resetPrefs">По умолчанию</button>
+      </div>
+    </dialog>
+    <dialog id="details" aria-labelledby="detailsTitle">
+      <h2 id="detailsTitle">
+        Сведения о подключении<button class="close" aria-label="Закрыть">
+          <svg><use href="#close" /></svg>
+        </button>
+      </h2>
+      <dl id="detailList"></dl>
+      <small
+        >Дата-центр обслуживает проверочный запрос WARP. Его страна может отличаться от страны IP выхода.
+        Карта показывает маршрут приблизительно.</small
+      >
+    </dialog>
+    <script>
+      const earthData={{earth}}
+    </script>
+    <script>
+      {{globe}}
+    </script>
+    <script>
+      const translations = {{strings}}
+    </script>
+    <script>
+      {{language}}
+    </script>
+    <script>
+      {{app}}
+    </script>
+  </body>
+</html>

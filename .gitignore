@@ -1,0 +1,16 @@
+/.build/
+/dist/
+.DS_Store
+*.log
+settings.json
+*.pem
+*.p12
+__pycache__/
+*.pyc
+.env
+.env.*
+*.key
+*.pfx
+*.mobileprovision
+*.provisionprofile
+*.scpt

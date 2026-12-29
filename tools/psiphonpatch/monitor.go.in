@@ -1,0 +1,107 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Local round-trip diagnostics for ByeByeRKN, compiled into ConsoleClient.
+package psiphon
+
+import (
+	"context"
+	"github.com/Psiphon-Labs/psiphon-tunnel-core/psiphon/common/parameters"
+	"github.com/Psiphon-Labs/psiphon-tunnel-core/psiphon/common/protocol"
+	"time"
+)
+
+// Buffer only a bounded prefix. Do not fetch a new list or bypass any of
+// the client's protocol filters. Manual region selection uses Next directly.
+func regionalCandidates(iterator *ServerEntryIterator, auto bool) func(context.Context) (*protocol.ServerEntry, bool, error) {
+	if !auto {
+		return iterator.Next
+	}
+	type candidate struct {
+		entry    *protocol.ServerEntry
+		deferred bool
+	}
+	var pending []candidate
+	first := true
+	return func(ctx context.Context) (*protocol.ServerEntry, bool, error) {
+		if first {
+			first = false
+			for len(pending) < 32 {
+				entry, deferred, err := iterator.Next(ctx)
+				if err != nil {
+					return nil, false, err
+				}
+				if entry == nil {
+					break
+				}
+				pending = append(pending, candidate{entry, deferred})
+			}
+			diversify(pending, func(c candidate) string { return c.entry.Region })
+		}
+		if len(pending) == 0 {
+			return iterator.Next(ctx)
+		}
+		c := pending[0]
+		pending = pending[1:]
+		return c.entry, c.deferred, nil
+	}
+}
+
+func probeRelay(t *Tunnel) quality {
+	q := quality{rtt: measureRelay(t)}
+	if q.rtt == 0 || t.dialParams.LivenessTestSeed == nil {
+		return q
+	}
+	// Use the built-in Psiphon transfer test once per candidate, before
+	// activation. Never open a second test on an already-tested connection.
+	m := t.livenessTestMetrics
+	if m == nil {
+		spec := &parameters.LivenessTestSpec{MinDownstreamBytes: sampleBytes, MaxDownstreamBytes: sampleBytes}
+		var err error
+		m, err = performLivenessTest(t.sshClient, spec, t.dialParams.LivenessTestSeed)
+		if err != nil {
+			return q
+		}
+	}
+	if m.ReceivedDownstreamBytes == sampleBytes {
+		q.transfer, _ = time.ParseDuration(m.Duration)
+	}
+	return q
+}
+
+// Use a standard SSH request on the established Psiphon transport. No
+// additional socket, DNS resolution, user payload or connection identifier.
+func measureRelay(t *Tunnel) time.Duration {
+	start := time.Now()
+	ok, _, err := t.sshClient.SendRequest("keepalive@openssh.com", true, nil)
+	if !ok || err != nil {
+		return 0
+	}
+	return time.Since(start)
+}
+
+// Runs only for the selected, activated tunnel. Close stops operateCtx and
+// closes sshClient, which also interrupts any outstanding SendRequest.
+func reportRelayRTT(t *Tunnel, initial time.Duration) {
+	ctx := t.operateCtx
+	ticker := time.NewTicker(5 * time.Second)
+	defer ticker.Stop()
+	for ctx.Err() == nil {
+		elapsed := initial
+		initial = 0
+		if elapsed == 0 {
+			elapsed = measureRelay(t)
+		}
+		if ctx.Err() != nil {
+			return
+		}
+		if elapsed > 5*time.Second {
+			elapsed = 0
+		}
+		singletonNoticeLogger.outputNotice("RelayRTT", 0,
+			"serverRegion", t.dialParams.ServerEntry.Region, "micros", elapsed.Microseconds())
+		select {
+		case <-ctx.Done():
+			return
+		case <-ticker.C:
+		}
+	}
+}

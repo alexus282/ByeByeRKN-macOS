@@ -1,0 +1,4 @@
+* text=auto eol=lf
+catalog/warp.json -text
+catalog/warp.json.sig -text
+*.icns binary
