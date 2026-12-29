@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/alexus282/ByeByeRKN-macOS/releases/tag/v0.8.1"><img src="https://img.shields.io/github/v/release/alexus282/ByeByeRKN-macOS?include_prereleases&amp;color=blue" alt="0.8.1 · pre-release"></a>
+  <a href="https://github.com/alexus282/ByeByeRKN-macOS/releases/latest"><img src="https://img.shields.io/github/v/release/alexus282/ByeByeRKN-macOS?color=blue" alt="0.8.1"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-orange" alt="Apache 2.0"></a>
   <a href="https://github.com/alexus282/ByeByeRKN-macOS"><img src="https://img.shields.io/github/languages/code-size/alexus282/ByeByeRKN-macOS?color=blue" alt="Code size"></a>
 </p>
