@@ -62,8 +62,6 @@ e68927409d606fdda3eac000b01f23a02f2d7d36eaf6d418c918394c46ffa2c7
   <a href="docs/art/settings-en.png"><img src="docs/art/settings-en.png" width="32.5%" alt="AmneziaWG, DNS, auto-reconnect and reset server settings"></a>
 </p>
 
-_Screenshots of the 0.8.1 interface with sample data. IP addresses are hidden. The speeds and latency are illustrative._
-
 ## What you can do
 
 - **Find a WARP server.** The app registers the device with Cloudflare and tests routes. Use **Reset server** in Settings to start a fresh search on the next connection.
